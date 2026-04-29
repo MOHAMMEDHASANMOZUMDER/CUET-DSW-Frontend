@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/auth.css">
+    <title>Select Role - CUET DSW Portal</title>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-left">
+            <div class="auth-branding">
+                <div class="brand-icon">🎓</div>
+                <h1>CUET DSW</h1>
+                <p>Student Welfare Portal</p>
+            </div>
+            <div class="auth-features">
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Secure Access</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Role-Based Portal</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>24/7 Support</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Role Selection -->
+        <div class="auth-right">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Select Your Role</h2>
+                    <p>Choose your role to continue to the appropriate login portal</p>
+                </div>
+
+                <div class="role-selection-container">
+                    <!-- Student Role Card -->
+                    <div class="role-card" id="studentCard">
+                        <div class="role-card-icon">👨‍🎓</div>
+                        <h3>Student</h3>
+                        <p>Login as a student to access your dashboard, submit requests, and view your welfare services.</p>
+                        <button class="role-card-btn" id="studentBtn">Continue as Student</button>
+                    </div>
+
+                    <!-- Administrative Role Card -->
+                    <div class="role-card" id="adminCard">
+                        <div class="role-card-icon">⚙️</div>
+                        <h3>Administrator</h3>
+                        <p>Login as an administrator to manage portal settings, users, and system configurations.</p>
+                        <button class="role-card-btn" id="adminBtn">Continue as Administrator</button>
+                    </div>
+                </div>
+
+                <div class="form-footer" style="margin-top: 2rem;">
+                    <p>Need help? <a href="#" class="auth-link">Contact Support</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/role-select.js"></script>
+</body>
+</html>

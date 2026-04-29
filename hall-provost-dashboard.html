@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/admin-dashboard.css">
+    <title>Hall Provost Dashboard - CUET DSW Portal</title>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-icon">🎓</div>
+                </a>
+                <span class="brand-text">CUET DSW Portal</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link active">Hall Provost</a></li>
+                <li><a href="#" class="nav-link">Hall Management</a></li>
+                <li><a href="#" class="nav-link">Reports</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-login" onclick="alert('Profile page coming soon!')">Profile</button>
+                <button class="btn-register" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="admin-dashboard-header" data-role="hall-provost">
+        <div class="header-content">
+            <h1 id="hallProvitstTitle">Hall Provost Dashboard 🏛️</h1>
+            <p id="hallProvostSubtitle">Approve and manage hall transfer applications</p>
+            <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.3);">
+                <small style="opacity: 0.9;">Logged in as: <strong id="currentHallName">Loading...</strong></small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <main class="admin-dashboard-main" data-role="hall-provost">
+        <div class="dashboard-container">
+            
+            <!-- Transfer Review Section -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>🏠 Hall Transfer Review & Approval</h2>
+                    <p>Review applications from DSW Staff and approve transfers</p>
+                </div>
+
+                <div class="admin-grid-2">
+                    <!-- Pending Applications -->
+                    <div class="admin-card">
+                        <h3 id="pendingTransfersTitle">Pending Transfer Applications</h3>
+                        <div class="complaint-queue" id="pendingTransfersQueue">
+                            <!-- Populated dynamically by JavaScript -->
+                            <p style="padding: 1.5rem; text-align: center; color: #999;">Loading pending applications...</p>
+                        </div>
+                    </div>
+
+                    <!-- Hall Availability & Approval -->
+                    <div class="admin-card">
+                        <h3 id="hallNameDisplay">Occupancy Status</h3>
+                        <div class="availability-section">
+                            <div class="hall-info">
+                                <h4>Hall Occupancy</h4>
+                                <div class="hall-status">
+                                    <div class="hall-bar" id="hallOccupancyBar">
+                                        <span class="hall-name" id="hallOccupancyName">Loading...</span>
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 0%"></div>
+                                        </div>
+                                        <span class="occupancy" id="hallOccupancyStatus">0% (0/0 rooms)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Approval Decision Log -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>✅ Recent Decisions & History</h2>
+                    <p id="decisionLogSubtitle">Track approval decisions for your hall</p>
+                </div>
+
+                <div class="admin-card">
+                    <div class="approval-log-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Application ID</th>
+                                    <th>Student</th>
+                                    <th>Transfer Route</th>
+                                    <th>Decision</th>
+                                    <th>Room Allocated</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="decisionLogTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Room Management -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>🏘️ Room Management</h2>
+                    <p>Manage hall rooms and availability</p>
+                </div>
+
+                <div class="admin-grid-2">
+                    <div class="admin-card">
+                        <h3>Available Rooms Summary</h3>
+                        <div class="room-summary">
+                            <div class="room-stat">
+                                <span class="room-count" id="totalRooms">0</span>
+                                <p>Total Rooms</p>
+                            </div>
+                            <div class="room-stat">
+                                <span class="room-count" id="totalAllocated">0</span>
+                                <p>Total Allocated</p>
+                            </div>
+                            <div class="room-stat">
+                                <span class="room-count" id="totalAvailable">0</span>
+                                <p>Total Available</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="openAllocatedRoomsModal()">View Allocated Rooms</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <!-- Allocated Rooms Modal -->
+    <div id="allocatedRoomsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Allocated Rooms 🏠</h2>
+                <button class="modal-close" onclick="closeAllocatedRoomsModal()">✕</button>
+            </div>
+            <div class="modal-form">
+                <div class="review-section">
+                    <h3 id="allocatedRoomsHallName">All Rooms</h3>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Showing rooms from your assigned hall</p>
+                </div>
+
+                <div id="roomsContainer" style="max-height: 500px; overflow-y: auto;">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeAllocatedRoomsModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Occupancy Modal -->
+    <div id="updateOccupancyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Allocate Room to Transfer Student</h2>
+                <button class="modal-close" onclick="closeUpdateOccupancyModal()">✕</button>
+            </div>
+            <div class="modal-form">
+                <div class="review-section">
+                    <h3>Student Information</h3>
+                    <div id="allocationStudentInfo" class="detail-grid">
+                        <div>
+                            <p><strong>Student Name:</strong> <span id="allocationStudentName">Loading...</span></p>
+                            <p><strong>Student ID:</strong> <span id="allocationStudentId">Loading...</span></p>
+                            <p><strong>Department:</strong> <span id="allocationStudentDept">Loading...</span></p>
+                        </div>
+                        <div>
+                            <p><strong>Current Hall:</strong> <span id="allocationFromHall">Loading...</span></p>
+                            <p><strong>Requested Hall:</strong> <span id="allocationToHall">Loading...</span></p>
+                            <p><strong>Transfer Status:</strong> <span style="color: #4CAF50; font-weight: bold;">APPROVED ✓</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3 id="selectRoomTitle">Select Available Room</h3>
+                    <div id="roomSelectionContainer" class="room-selection" style="max-height: 250px; overflow-y: auto;">
+                        <p style="padding: 1rem; text-align: center; color: #999;">Loading available rooms...</p>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3>Allocation Notes</h3>
+                    <textarea id="roomAllocationNote" class="form-textarea" placeholder="Add notes about this room allocation (optional)" rows="3"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeUpdateOccupancyModal()">Cancel</button>
+                    <button class="btn-submit-modal" onclick="confirmRoomAllocation()">Confirm Allocation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="transferApprovalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Review & Approve Transfer</h2>
+                <button class="modal-close" onclick="closeTransferApprovalModal()">✕</button>
+            </div>
+            <div class="modal-form">
+                <div class="review-section">
+                    <h3>Application Details</h3>
+                    <div class="detail-grid" id="transferModalDetails">
+                        <!-- Populated dynamically -->
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <strong>Attached Documents:</strong>
+                        <div id="transferModalAttachments">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+                <div class="review-section">
+                    <h3>Hall Provost Decision</h3>
+                    <div class="decision-options">
+                        <label class="option-box">
+                            <input type="radio" name="decision" value="approve" checked>
+                            <span>✓ Approve & Allocate Room</span>
+                        </label>
+                        <label class="option-box">
+                            <input type="radio" name="decision" value="reject">
+                            <span>✕ Reject</span>
+                        </label>
+                    </div>
+                    <textarea id="transferRejectionReason" class="form-textarea" placeholder="Add rejection reason (required if rejecting)" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeTransferApprovalModal()">Cancel</button>
+                    <button class="btn-submit-modal" onclick="submitTransferDecision(event); event.stopPropagation();">Submit Decision</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Hall Operations</h4>
+                <ul>
+                    <li><a href="#">Transfers</a></li>
+                    <li><a href="#">Rooms</a></li>
+                    <li><a href="#">Occupancy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Reports</h4>
+                <ul>
+                    <li><a href="#">Approval Reports</a></li>
+                    <li><a href="#">Occupancy Stats</a></li>
+                    <li><a href="#">Analytics</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CUET DSW Portal - Hall Provost Operations</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/hall-provost-dashboard.js"></script>
+</body>
+</html>

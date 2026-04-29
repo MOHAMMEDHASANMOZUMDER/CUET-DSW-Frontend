@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/dashboard.css">
+    <title>Student Dashboard - CUET DSW Portal</title>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+               <a href="#" class="logo-link">
+                    <img src="logo.png" alt="CUET DSW Logo" class="logo-img">
+                </a>
+                <span class="brand-text">CUET DSW Portal</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#recents" class="nav-link">Recents</a></li>
+                <li><a href="#contact" class="nav-link">Support</a></li>
+                
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-login" onclick="openProfileModal()">Profile</button>
+                <button class="btn-register" onclick="location.href='login.html'">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="header-content">
+            <h1>Welcome Back, Student! 👋</h1>
+            <p>Manage your student welfare services and requests from one place</p>
+        </div>
+        
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <!-- Services Grid -->
+            <section class="services-dashboard" id="services">
+                <div class="section-title">
+                    <h2>Available Services</h2>
+                    <p>Select a service to submit a request or view details</p>
+                </div>
+
+                <div class="services-cards-grid">
+                    <!-- Complaint Card -->
+                    <div class="service-card-dash">
+                        <div class="card-header">
+                            <span class="card-icon">📋</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Submit Complaint</h3>
+                            <p>Report academic or administrative issues directly to the Dean of Student Welfare.</p>
+                            <ul class="card-features">
+                                <li>✓ Quick submission</li>
+                                <li>✓ Attachment support</li>
+                                <li>✓ Track status</li>
+                            </ul>
+                        </div>
+                        <button class="card-btn" onclick="openComplaintModal()">Open</button>
+                    </div>
+
+                    <!-- Hall Transfer Card -->
+                    <div class="service-card-dash">
+                        <div class="card-header">
+                            <span class="card-icon">🏠</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Hall Transfer Request</h3>
+                            <p>Request a transfer to a different residential hall with supporting documentation.</p>
+                            <ul class="card-features">
+                                <li>✓ Room availability check</li>
+                                <li>✓ Document upload</li>
+                                <li>✓ Real-time tracking</li>
+                            </ul>
+                        </div>
+                        <button class="card-btn" onclick="openHallTransferModal()">Open</button>
+                    </div>
+
+                    <!-- Character Certificate Card -->
+                    <div class="service-card-dash">
+                        <div class="card-header">
+                            <span class="card-icon">🎖️</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Character Certificate</h3>
+                            <p>Request an official character certificate for internships, jobs, or higher studies.</p>
+                            <ul class="card-features">
+                                <li>✓ Official document</li>
+                                <li>✓ Multiple copies</li>
+                                <li>✓ Quick processing</li>
+                            </ul>
+                        </div>
+                        <button class="card-btn" onclick="openCharacterModal()">Open</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Requests Section -->
+            <section class="recent-requests" id="recents">
+                <h2 class="section-title-simple">Recent Requests</h2>
+                <div class="requests-list">
+                    <div class="request-item">
+                        <div class="request-icon">📝</div>
+                        <div class="request-info">
+                            <h4>Complaint - Exam Hall Issue</h4>
+                            <p>Submitted on: March 15, 2024</p>
+                        </div>
+                        <div class="request-status pending">Pending</div>
+                    </div>
+                    <div class="request-item">
+                        <div class="request-icon">🏠</div>
+                        <div class="request-info">
+                            <h4>Hall Transfer Request - Block B</h4>
+                            <p>Submitted on: March 10, 2024</p>
+                        </div>
+                        <div class="request-status completed">Approved</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Complaint Modal -->
+    <div id="complaintModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Submit a Complaint</h2>
+                <button class="modal-close" onclick="closeComplaintModal()">✕</button>
+            </div>
+
+            <form id="complaintForm" class="modal-form">
+                <div class="form-section">
+                    <label for="complaintType" class="form-label">Complaint Type</label>
+                    <select id="complaintType" class="form-select" required>
+                        <option value="">Select complaint type</option>
+                        <option value="academic">Academic Issues</option>
+                        <option value="facilities">Facilities & Infrastructure</option>
+                        <option value="administrative">Administrative</option>
+                        <option value="hostel">Hostel & Accommodation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <label for="complaintTitle" class="form-label">Complaint Title</label>
+                    <input 
+                        type="text" 
+                        id="complaintTitle" 
+                        class="form-input" 
+                        placeholder="Brief title of your complaint"
+                        required
+                    >
+                </div>
+
+                <div class="form-section">
+                    <label for="complaintDetails" class="form-label">Complaint Details</label>
+                    <textarea 
+                        id="complaintDetails" 
+                        class="form-textarea" 
+                        placeholder="Provide detailed description of your complaint (minimum 50 characters)"
+                        rows="5"
+                        minlength="50"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label for="complaintAttachment" class="form-label">Attach Supporting Documents</label>
+                    <div class="file-upload">
+                        <input 
+                            type="file" 
+                            id="complaintAttachment" 
+                            class="file-input" 
+                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                            multiple
+                        >
+                        <label for="complaintAttachment" class="file-label">
+                            <span class="file-icon">📎</span>
+                            <span>Click to upload or drag files here</span>
+                            <span class="file-info">Accepted: PDF, DOC, JPG, PNG (Max 10MB each)</span>
+                        </label>
+                        <div id="complaintFileList" class="file-list"></div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeComplaintModal()">Cancel</button>
+                    <button type="submit" class="btn-submit-modal">Submit Complaint</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hall Transfer Modal -->
+    <div id="hallTransferModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Hall Transfer Request</h2>
+                <button class="modal-close" onclick="closeHallTransferModal()">✕</button>
+            </div>
+
+            <form id="hallTransferForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-section">
+                        <label for="currentHall" class="form-label">Current Hall</label>
+                        <select id="currentHall" class="form-select" disabled>
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-section">
+                        <label for="requestedHall" class="form-label">Requested Hall</label>
+                        <select id="requestedHall" class="form-select" required>
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <label for="transferReason" class="form-label">Reason for Transfer</label>
+                    <textarea 
+                        id="transferReason" 
+                        class="form-textarea" 
+                        placeholder="Explain why you need to transfer halls"
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label for="hallTransferAttachment" class="form-label">Formal Letter / Supporting Documents</label>
+                    <div class="file-upload">
+                        <input 
+                            type="file" 
+                            id="hallTransferAttachment" 
+                            class="file-input" 
+                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                            required
+                        >
+                        <label for="hallTransferAttachment" class="file-label">
+                            <span class="file-icon">📄</span>
+                            <span>Upload formal letter</span>
+                            <span class="file-info">Accepted: PDF, DOC, JPG, PNG (Max 10MB)</span>
+                        </label>
+                        <div id="hallTransferFileList" class="file-list"></div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeHallTransferModal()">Cancel</button>
+                    <button type="submit" class="btn-submit-modal">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Character Certificate Modal -->
+    <div id="characterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Character Certificate Request</h2>
+                <button class="modal-close" onclick="closeCharacterModal()">✕</button>
+            </div>
+
+            <form id="characterForm" class="modal-form">
+                <div class="form-section">
+                    <label for="certificateReason" class="form-label">Reason for Certificate</label>
+                    <input 
+                        type="text" 
+                        id="certificateReason" 
+                        class="form-input" 
+                        placeholder="Enter reason for certificate (e.g., Job Application, Higher Studies)"
+                        minlength="5"
+                        required
+                    >
+                </div>
+
+                <div class="form-section">
+                    <label for="certificateDetails" class="form-label">Additional Details (Optional)</label>
+                    <textarea 
+                        id="certificateDetails" 
+                        class="form-textarea" 
+                        placeholder="Any additional information you'd like to include"
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label for="characterAttachment" class="form-label">Supporting Documentation</label>
+                    <div class="file-upload">
+                        <input 
+                            type="file" 
+                            id="characterAttachment" 
+                            class="file-input" 
+                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                        >
+                        <label for="characterAttachment" class="file-label">
+                            <span class="file-icon">📎</span>
+                            <span>Upload documents (optional)</span>
+                            <span class="file-info">Accepted: PDF, DOC, JPG, PNG (Max 10MB)</span>
+                        </label>
+                        <div id="characterFileList" class="file-list"></div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeCharacterModal()">Cancel</button>
+                    <button type="submit" class="btn-submit-modal">Request Certificate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>My Profile</h2>
+                <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            </div>
+
+            <div class="modal-form profile-content">
+                <div class="profile-section">
+                    <div class="profile-avatar">
+                        <span>👤</span>
+                    </div>
+                    <div class="profile-info">
+                        <h3>Ahmed Hassan</h3>
+                        <p class="student-id">Student ID: 2021-1-60-001</p>
+                        <p class="student-email">Email: ahmed.hassan@cuet.ac.bd</p>
+                    </div>
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Current Hall</span>
+                        <span class="detail-value">Sher-e-Bangla Hall</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Department</span>
+                        <span class="detail-value">Computer Science & Engineering</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Semester</span>
+                        <span class="detail-value">6th Semester</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Contact</span>
+                        <span class="detail-value">+880 1234-567890</span>
+                    </div>
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <div class="profile-section-title">Change Password</div>
+
+                <form id="passwordForm" class="form-section">
+                    <div class="form-group">
+                        <label for="currentPassword" class="form-label">Current Password</label>
+                        <input 
+                            type="password" 
+                            id="currentPassword" 
+                            class="form-input" 
+                            placeholder="Enter your current password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword" class="form-label">New Password</label>
+                        <input 
+                            type="password" 
+                            id="newPassword" 
+                            class="form-input" 
+                            placeholder="Enter new password (min 8 characters)"
+                            minlength="8"
+                            required
+                        >
+                        <div class="password-strength" id="newPasswordStrength"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmNewPassword" 
+                            class="form-input" 
+                            placeholder="Re-enter new password"
+                            required
+                        >
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeProfileModal()">Close</button>
+                        <button type="submit" class="btn-submit-modal">Change Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Help</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Complaints</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📞 +880 1234 567890</p>
+                <p>✉️ dsw@cuet.ac.bd</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 CUET DSW Portal. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/script.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/auth.css">
+    <link rel="stylesheet" href="style/hall-provost.css">
+    <title>Hall Provost Login - CUET DSW Portal</title>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-left">
+            <div class="auth-branding">
+                <div class="brand-icon">🏛️</div>
+                <h1>CUET DSW</h1>
+                <p>Hall Provost Portal</p>
+            </div>
+            <div class="auth-features">
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Secure Hall Access</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Student Transfer Management</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Room Allocation Control</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Hall & Login Selection -->
+        <div class="auth-right">
+            <div class="form-container">
+                <!-- Hall Selection Screen -->
+                <div id="hallSelectionSection" class="login-section active">
+                    <div class="form-header">
+                        <h2>Select Your Hall</h2>
+                        <p>Choose your hall to access the provost dashboard</p>
+                    </div>
+
+                    <div class="halls-grid">
+                        <!-- Boys Halls -->
+                        <div class="hall-login-card" data-hall="shaheed-mohammad">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Shaheed Mohammad Shah</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge">Boys</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 60 Rooms</span>
+                                <span>👥 52 Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-login-card" data-hall="kazi-nazrul">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Kazi Nazrul Islam</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge">Boys</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 55 Rooms</span>
+                                <span>👥 48 Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-login-card" data-hall="tareq-huda">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Tareq Huda</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge">Boys</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 50 Rooms</span>
+                                <span>👥 45 Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-login-card" data-hall="qudrat-e-khuda">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Qudrat-e-Khuda</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge">Boys</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 48 Rooms</span>
+                                <span>👥 42 Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-login-card" data-hall="abu-sayed">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Abu Sayed</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge">Boys</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 50 Rooms</span>
+                                <span>👥 44 Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-login-card" data-hall="muktijoddha">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Muktijoddha</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge">Boys</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 45 Rooms</span>
+                                <span>👥 38 Occupied</span>
+                            </div>
+                        </div>
+
+                        <!-- Girls Halls -->
+                        <div class="hall-login-card" data-hall="sufia-kamal">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Sufia Kamal</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge girls">Girls</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 40 Rooms</span>
+                                <span>👥 35 Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-login-card" data-hall="taposhi-rabeya">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Taposhi Rabeya</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge girls">Girls</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 38 Rooms</span>
+                                <span>👥 32 Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="hall-login-card" data-hall="shamsen-nahar">
+                            <div class="hall-card-header">
+                                <div>
+                                    <div class="hall-card-name">Shamsen Nahar</div>
+                                    <div class="hall-card-provost">Hall Provost</div>
+                                </div>
+                                <span class="hall-badge girls">Girls</span>
+                            </div>
+                            <div class="hall-card-info">
+                                <span>📚 35 Rooms</span>
+                                <span>👥 30 Occupied</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-footer" style="margin-top: 2rem; text-align: center;">
+                        <p><a href="admin-role-select.html" class="auth-link">← Choose Different Admin Role</a></p>
+                    </div>
+                </div>
+
+                <!-- Login Form Screen -->
+                <div id="loginFormSection" class="login-section">
+                    <div class="form-header">
+                        <h2 id="hallLoginTitle">Hall Provost Login</h2>
+                        <p id="hallLoginSubtitle">Enter your credentials to access the dashboard</p>
+                    </div>
+
+                    <div class="login-form-wrapper">
+                        <form class="auth-form" id="provostLoginForm">
+                            <div class="form-group">
+                                <label for="provostEmail" class="form-label">Email Address</label>
+                                <input 
+                                    type="email" 
+                                    id="provostEmail" 
+                                    name="provostEmail" 
+                                    class="form-input" 
+                                    placeholder="provost@cuet.ac.bd"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="provostPassword" class="form-label">Password</label>
+                                <div class="password-input-wrapper">
+                                    <input 
+                                        type="password" 
+                                        id="provostPassword" 
+                                        name="provostPassword" 
+                                        class="form-input" 
+                                        placeholder="Enter password"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-password" id="provostTogglePasswordBtn">
+                                        <span id="provostEyeIcon">👁️</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span>Remember me</span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Login to Dashboard</button>
+
+                            <div class="form-divider">
+                                <span>Demo Credentials</span>
+                            </div>
+
+                            <p style="text-align: center; font-size: 0.85rem; color: #999; margin-bottom: 1rem;">
+                                <strong>Email:</strong> demo@cuet.ac.bd<br>
+                                <strong>Password:</strong> password123<br>
+                                (Demo purposes only)
+                            </p>
+                        </form>
+
+                        <button type="button" class="back-button" id="provostBackBtn">← Choose Different Hall</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/provost-login.js"></script>
+</body>
+</html>

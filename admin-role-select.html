@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/auth.css">
+    <title>Admin Role Select - CUET DSW Portal</title>
+    <style>
+        .role-selection-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        @media (min-width: 768px) {
+            .role-selection-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-left">
+            <div class="auth-branding">
+                <div class="brand-icon">⚙️</div>
+                <h1>CUET DSW</h1>
+                <p>Administrative Portal</p>
+            </div>
+            <div class="auth-features">
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>System Administration</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Hall Management</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Student Services</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Role Selection -->
+        <div class="auth-right">
+            <div class="form-container" style="max-width: 800px; width: 100%;">
+                <div class="form-header">
+                    <h2>Select Administrative Role</h2>
+                    <p>Choose your specific administrative role to continue</p>
+                </div>
+
+                <div class="role-selection-container">
+                    <!-- DSW Staff -->
+                    <div class="role-card" id="dswCard">
+                        <div class="role-card-icon">👔</div>
+                        <h3>DSW Staff</h3>
+                        <p style="font-size: 0.85rem; margin-bottom: 1rem;">Manage complaints, hall transfers, and document reviews.</p>
+                        <button class="role-card-btn" id="dswBtn">DSW Login</button>
+                    </div>
+
+                    <!-- Hall Provost -->
+                    <div class="role-card" id="provostCard">
+                        <div class="role-card-icon">🏛️</div>
+                        <h3>Hall Provost</h3>
+                        <p style="font-size: 0.85rem; margin-bottom: 1rem;">Approve and manage hall transfer applications and rooms.</p>
+                        <button class="role-card-btn" id="provostBtn">Provost Login</button>
+                    </div>
+
+                    <!-- Director -->
+                    <div class="role-card" id="directorCard">
+                        <div class="role-card-icon">⭐</div>
+                        <h3>Director</h3>
+                        <p style="font-size: 0.85rem; margin-bottom: 1rem;">System administration, approvals, and strategic oversight.</p>
+                        <button class="role-card-btn" id="directorBtn">Director Login</button>
+                    </div>
+                </div>
+
+                <div class="form-footer" style="margin-top: 2rem;">
+                    <p><a href="role-select.html" class="auth-link">← Back to Main Selection</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/admin-role-select.js"></script>
+</body>
+</html>

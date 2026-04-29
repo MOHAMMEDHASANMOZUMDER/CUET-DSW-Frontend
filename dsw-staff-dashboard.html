@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/admin-dashboard.css">
+    <title>DSW Staff Dashboard - CUET DSW Portal</title>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-icon">🎓</div>
+                </a>
+                <span class="brand-text">CUET DSW Portal</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link active">DSW Staff</a></li>
+                <li><a href="#" class="nav-link">Reports</a></li>
+                <li><a href="#" class="nav-link">Settings</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-login" onclick="alert('Profile page coming soon!')">Profile</button>
+                <button class="btn-register" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="admin-dashboard-header" data-role="dsw-staff">
+        <div class="header-content">
+            <h1>DSW Staff Dashboard 👔</h1>
+            <p>Manage complaints, hall transfers, and document reviews</p>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <main class="admin-dashboard-main" data-role="dsw-staff">
+        <div class="dashboard-container">
+            
+            <!-- Complaint Management Section -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>📋 Complaint Management</h2>
+                    <p>Review and manage student complaints</p>
+                </div>
+
+                <div class="admin-grid-2">
+                    <!-- Queue -->
+                    <div class="admin-card">
+                        <h3>Incoming Complaints</h3>
+                        <div class="complaint-queue">
+                            <div class="queue-item" onclick="openComplaintReviewModal(1)">
+                                <div class="queue-item-header">
+                                    <span class="queue-ref">#DSW-2024-001</span>
+                                    <span class="queue-badge">Academic</span>
+                                </div>
+                                <p class="queue-student">Student: Ahmed Hassan</p>
+                                <p class="queue-title">Exam Hall Issue - Unfair Marking</p>
+                                <span class="queue-time">Submitted 2 hours ago</span>
+                            </div>
+                            <div class="queue-item" onclick="openComplaintReviewModal(2)">
+                                <div class="queue-item-header">
+                                    <span class="queue-ref">#DSW-2024-002</span>
+                                    <span class="queue-badge">Facilities</span>
+                                </div>
+                                <p class="queue-student">Student: Fatima Khan</p>
+                                <p class="queue-title">Lab Equipment Malfunction</p>
+                                <span class="queue-time">Submitted 4 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review & Update -->
+                    <div class="admin-card">
+                        <h3>Recent Complaint Updates</h3>
+                        <div class="updates-list" id="updatesList">
+                            <!-- Dynamic content populated by JS -->
+                        </div>
+                        <button class="btn-action" onclick="openComplaintUpdateModal()">Update Status</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hall Transfer Management Section -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>🏠 Hall Transfer Management</h2>
+                    <p>Process and forward transfer applications</p>
+                </div>
+
+                <div class="admin-grid-2">
+                    <!-- Incoming Applications -->
+                    <div class="admin-card">
+                        <h3>Transfer Applications in Queue</h3>
+                        <div class="complaint-queue">
+                            <div class="queue-item" onclick="openTransferReviewModal(1)">
+                                <div class="queue-item-header">
+                                    <span class="queue-ref">#HALL-2024-001</span>
+                                    <span class="queue-badge">Pending Review</span>
+                                </div>
+                                <p class="queue-student">Student: Ali Rahman</p>
+                                <p class="queue-title">Sher-e-Bangla → VC Hall</p>
+                                <span class="queue-time">Attached: Formal Letter</span>
+                            </div>
+                            <div class="queue-item" onclick="openTransferReviewModal(2)">
+                                <div class="queue-item-header">
+                                    <span class="queue-ref">#HALL-2024-002</span>
+                                    <span class="queue-badge">Documents Verified</span>
+                                </div>
+                                <p class="queue-student">Student: Sophia Ahmed</p>
+                                <p class="queue-title">VC Hall → Eng Hall</p>
+                                <span class="queue-time">Ready to forward</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forward to Approval -->
+                    <div class="admin-card">
+                        <h3>Forward for Approval</h3>
+                        <div class="forward-section">
+                            <p class="instruction">Select and forward applications to Hall Provost and Director</p>
+                            <div class="approval-flow">
+                                <div class="flow-step">
+                                    <span class="flow-icon">1</span>
+                                    <p>Review Documents</p>
+                                </div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-step">
+                                    <span class="flow-icon">2</span>
+                                    <p>Hall Provost</p>
+                                </div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-step">
+                                    <span class="flow-icon">3</span>
+                                    <p>Director</p>
+                                </div>
+                            </div>
+                            <button class="btn-action" onclick="openForwardTransferModal()">Forward Selected</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Document Review Section -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>📄 Document Review & Verification</h2>
+                    <p>Review supporting documents for character certificates</p>
+                </div>
+
+                <div class="admin-card">
+                    <div class="documents-table-container">
+                        <table class="documents-table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Student Name</th>
+                                    <th>Reason</th>
+                                    <th>Documents</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="documentsTableBody">
+                                <!-- Dynamic content populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="complaintReviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Review Complaint</h2>
+                <button class="modal-close" onclick="closeComplaintReviewModal()">✕</button>
+            </div>
+            <div class="modal-form">
+                <div class="review-section">
+                    <h3>Complaint Details</h3>
+                    <p><strong>Reference:</strong> #DSW-2024-001</p>
+                    <p><strong>Student:</strong> Ahmed Hassan</p>
+                    <p><strong>Type:</strong> Academic Issue</p>
+                    <p><strong>Title:</strong> Exam Hall Issue - Unfair Marking</p>
+                    <p><strong>Description:</strong> The examiner marked my answer sheet incorrectly...</p>
+                    <div class="attachment-preview">
+                        <p><strong>Attachments:</strong> exam_feedback.pdf, answer_copy.jpg</p>
+                    </div>
+                </div>
+                <div class="review-section">
+                    <h3>Update Status</h3>
+                    <select class="form-select">
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Resolved</option>
+                        <option>Closed</option>
+                    </select>
+                    <textarea class="form-textarea" placeholder="Add remarks or notes..." rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeComplaintReviewModal()">Cancel</button>
+                    <button class="btn-submit-modal">Save Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="transferReviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Review Transfer Application</h2>
+                <button class="modal-close" onclick="closeTransferReviewModal()">✕</button>
+            </div>
+            <div class="modal-form">
+                <div class="review-section">
+                    <h3>Application Details</h3>
+                    <p><strong>Reference:</strong> #HALL-2024-001</p>
+                    <p><strong>Student:</strong> Ali Rahman</p>
+                    <p><strong>Current Hall:</strong> Sher-e-Bangla Hall</p>
+                    <p><strong>Requested Hall:</strong> VC Hall</p>
+                    <p><strong>Reason:</strong> Proximity to my department...</p>
+                    <div class="attachment-preview">
+                        <p><strong>Formal Letter:</strong> transfer_letter.pdf</p>
+                    </div>
+                </div>
+                <div class="review-section">
+                    <h3>Verification Status</h3>
+                    <div class="verification-checks">
+                        <label><input type="checkbox" checked> Documents verified</label>
+                        <label><input type="checkbox" checked> No academic issues</label>
+                        <label><input type="checkbox"> Hall availability checked</label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeTransferReviewModal()">Cancel</button>
+                    <button class="btn-submit-modal">Forward to Hall Provost</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Modal -->
+    <div id="documentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Review Documents</h2>
+                <button class="modal-close" onclick="closeDocumentModal()">✕</button>
+            </div>
+            <div class="modal-form" id="documentModalBody">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DSW Operations</h4>
+                <ul>
+                    <li><a href="#">Complaints</a></li>
+                    <li><a href="#">Transfers</a></li>
+                    <li><a href="#">Certificates</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Reports</a></li>
+                    <li><a href="#">Analytics</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>System</h4>
+                <ul>
+                    <li><a href="#">Settings</a></li>
+                    <li><a href="#">Audit Logs</a></li>
+                    <li><a href="#">Documentation</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CUET DSW Portal - DSW Staff Operations</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/dsw-staff-dashboard.js"></script>
+</body>
+</html>

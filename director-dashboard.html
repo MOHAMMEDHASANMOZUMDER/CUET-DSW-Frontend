@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/admin-dashboard.css">
+    <title>Director Dashboard - CUET DSW Portal</title>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-icon">🎓</div>
+                </a>
+                <span class="brand-text">CUET DSW Portal</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link active">Director</a></li>
+                <li><a href="#" class="nav-link">System Reports</a></li>
+                <li><a href="#" class="nav-link">Appeals</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn-login" onclick="alert('Profile page coming soon!')">Profile</button>
+                <button class="btn-register" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="admin-dashboard-header" data-role="director">
+        <div class="header-content">
+            <h1>Director Dashboard ⭐</h1>
+            <p>System administration, approvals, and strategic oversight</p>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <main class="admin-dashboard-main" data-role="director">
+        <div class="dashboard-container">
+            
+            <!-- Final Approvals Section -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>⭐ Final Approvals & Decision Authority</h2>
+                    <p>Review hall provisor decisions and issue final directives</p>
+                </div>
+
+                <div class="admin-grid-2">
+                    <!-- Escalated Complaints -->
+                    <div class="admin-card">
+                        <h3>Escalated Complaints</h3>
+                        <div class="complaint-queue" id="escalatedComplaintsQueue">
+                            <!-- Dynamic content goes here -->
+                        </div>
+                    </div>
+
+                    <!-- Certificate Verification & Issuance -->
+                    <div class="admin-card">
+                        <h3>Character Certificate Verification</h3>
+                        <div class="complaint-queue" id="certificatesQueue">
+                            <!-- Dynamic content goes here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Reports & Analytics -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>📊 System Analytics & Reports</h2>
+                    <p>Overview of DSW operations and student services</p>
+                </div>
+
+                <div class="admin-grid-3">
+                    <div class="admin-card stats-card">
+                        <h3>Complaint Statistics</h3>
+                        <div class="stat-breakdown">
+                            <div class="stat">
+                                <span class="stat-number" id="statTotalComplaints">0</span>
+                                <span>Total Complaints</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="statResolvedComplaints" style="color: #4CAF50;">0</span>
+                                <span>Resolved</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="statActiveComplaints" style="color: #FFC107;">0</span>
+                                <span>In Progress</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-card stats-card">
+                        <h3>Transfer Statistics</h3>
+                        <div class="stat-breakdown">
+                            <div class="stat">
+                                <span class="stat-number" id="statTotalTransfers">0</span>
+                                <span>Total Applications</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="statApprovedTransfers" style="color: #4CAF50;">0</span>
+                                <span>Approved</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="statActiveTransfers" style="color: #FFC107;">0</span>
+                                <span>In Progress</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-card stats-card">
+                        <h3>Certificate Status</h3>
+                        <div class="stat-breakdown">
+                            <div class="stat">
+                                <span class="stat-number" id="statIssuedCerts">0</span>
+                                <span>Issued</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="statPendingCerts" style="color: #FFC107;">0</span>
+                                <span>Pending Verification</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="statTotalCerts" style="color: #4CAF50;">0</span>
+                                <span>Total Requests</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Decision Log -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>✅ Official Decision Log</h2>
+                    <p>Complete record of director decisions</p>
+                </div>
+
+                <div class="admin-card">
+                    <div class="approval-log-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Reference ID</th>
+                                    <th>Type</th>
+                                    <th>Student</th>
+                                    <th>Details</th>
+                                    <th>Director Decision</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="decisionLogTableBody">
+                                <!-- Dynamic rows go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </sectio>
+
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="finalDecisionModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Escalated Complaint Decision</h2>
+                <button class="modal-close" onclick="closeFinalDecisionModal()">✕</button>
+            </div>
+            <div class="modal-form" id="finalDecisionModalBody">
+                <!-- Dynamic content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="certificateVerificationModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Character Certificate Issuance</h2>
+                <button class="modal-close" onclick="closeCertificateVerificationModal()">✕</button>
+            </div>
+            <div class="modal-form" id="certificateModalBody">
+                <!-- Dynamic content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Director Resources</h4>
+                <ul>
+                    <li><a href="#">Final Approvals</a></li>
+                    <li><a href="#">Appeals Desk</a></li>
+                    <li><a href="#">Reports</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>System</h4>
+                <ul>
+                    <li><a href="#">System Status</a></li>
+                    <li><a href="#">Audit Logs</a></li>
+                    <li><a href="#">Documentation</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CUET DSW Portal - Director Operations</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/director-dashboard.js"></script>
+</body>
+</html>

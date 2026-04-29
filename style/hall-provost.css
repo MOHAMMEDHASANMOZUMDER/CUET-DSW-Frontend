@@ -1,0 +1,130 @@
+        .halls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .hall-login-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .hall-login-card:hover {
+            border-color: #673AB7;
+            box-shadow: 0 4px 16px rgba(103, 58, 183, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .hall-login-card.selected {
+            border-color: #673AB7;
+            background: #f3e5f5;
+        }
+
+        .hall-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .hall-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .hall-badge.girls {
+            background: #FCE4EC;
+            color: #C2185B;
+        }
+
+        .hall-card-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0d3b66;
+            margin-bottom: 0.5rem;
+        }
+
+        .hall-card-provost {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.75rem;
+        }
+
+        .hall-card-info {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .form-divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .form-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .form-divider span {
+            background: white;
+            padding: 0 1rem;
+            position: relative;
+            color: #999;
+        }
+
+        .login-section {
+            display: none;
+        }
+
+        .login-section.active {
+            display: block;
+        }
+
+        .login-form-wrapper {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 12px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #0d3b66;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .halls-grid {
+                grid-template-columns: 1fr;
+            }
+        }
